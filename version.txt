@@ -1,0 +1,610 @@
+## [2.5.0] - 2026-09-22 (22:00:00 UTC)
+### Added
+- Interactive Service Video Player & "View Video" Button Architecture (`customer/browse_services.php`, `view_professional.php`, `admin/services.php`, `assets/theme.css`):
+  - Added dedicated "View Video" button (`btn-view-video`) on service cards adhering strictly to the signature button structure:
+    - Desktop/Tablet: 1 upper full-width [View Details] (signature black `#111111`, inverts to white `#ffffff` on hover), 2 lower side-by-side [View Video] (signature black) and [WhatsApp] (signature WhatsApp green `#25d366`)
+    - Mobile phones (`<= 650px`): All 3 buttons stack vertically 1 per row at 100% full width with minimum height 42px
+  - Created interactive video player modal (`#serviceVideoModalOverlay`) with `<video controls playsinline preload="auto">`, multi-clip selector tabs, and seamless Lenis scroll isolation
+  - Embedded service showcase video clips preview directly inside the service inspection modals across customer portal, public creative profile (`view_professional.php`), and admin service manager (`admin/services.php`)
+- Top 3 Most Rated Active Creatives on Homepage (`index.php`, `assets/theme.css`):
+  - Updated homepage provider query to join `reviews` and sort `ORDER BY avg_rating DESC, review_count DESC`, ensuring the top 3 highest-rated active creatives are showcased
+  - Added Google Material Symbols star rating badge with exact average score and review count directly on each provider card
+  - Standardized `.professional-btn` to match signature black button structure with white hover inversion
+### Fixed
+- Admin Dashboard Mobile Responsiveness Overflow Fix (`admin/dashboard.php`, `assets/theme.css`):
+  - Enforced `overflow-x: hidden !important; width: 100% !important; max-width: 100% !important;` on `html, body`
+  - Fixed horizontal viewport overflow on phone screens (`<= 650px`) by constraining grid columns to `minmax(0, 1fr)` and capping unconstrained strings inside `.dash-square-card`, `.card-middle-info`, `.card-service-title`, `.card-chips-row`, and `.dash-user-tags`
+  - Replaced modal overlay `100vw` with `100%` to eliminate Windows scrollbar overflow
+  - Enforced 2x2 tablet card grid (`min-width: 651px and max-width: 1024px`) and single column mobile grid for `.square-cards-3grid` in both `admin/dashboard.php` and `assets/theme.css`
+
+## [2.4.1] - 2026-09-21 (16:42:00 UTC)
+### Fixed
+- Customer Rate & Review 404 "Not Found" Fix (`customer/my_bookings.php`, `customer/reviews.php`, `customer/review.php`):
+  - Fixed incorrect link target in `customer/my_bookings.php` where "Rate & Review" card button and modal "Leave Review" button pointed to plural `reviews.php?booking_id=...` instead of singular `review.php?booking_id=...`, which previously triggered a 404 Not Found error [#CH-390]
+  - Created `customer/reviews.php` redirect alias with 301 permanent redirect preserving query string parameters to ensure any existing or cached links to `reviews.php` immediately forward to `review.php` [#CH-391]
+  - Injected strict anti-caching HTTP headers into `customer/review.php` to prevent stale review form state [#CH-392]
+
+## [2.4.0] - 2026-09-21 (16:15:00 UTC)
+### Changed
+- Mobile Header Navigation Button Clean Up (`index.php`, `categories.php`, `professionals.php`, `view_professional.php`, `login.php`, `register.php`, `assets/theme.css`):
+  - On mobile / phone viewports (`@media (max-width: 768px)`), hidden `.login-btn` and `.signup-btn` from the top header navigation bar, keeping strictly the CaptureHub brand logo and hamburger toggle in the top bar [#CH-386]
+  - Retained and styled full-width Login and Sign Up action buttons inside the mobile drawer dropdown menu (`.mobile-drawer-actions`) [#CH-387]
+- Google Material Symbols Star Icon Enforcement (`view_professional.php`, `assets/theme.css`):
+  - Enforced official Google Material Symbols `<span class="material-symbols-outlined star-icon">star</span>` across professional experience and review rating badges, completely replacing unicode star emojis [#CH-388]
+- Provider Dashboard Booking Requests Header Clean Up (`provider/dashboard.php`):
+  - Removed duplicate upper `[See More Bookings →]` button from the section header above recent booking cards, keeping the dedicated lower button (`See More Bookings (View All X) →`) cleanly positioned below the cards [#CH-389]
+
+## [2.3.9] - 2026-09-21 (14:15:00 UTC)
+### Added
+- Universal Tablet 2x2 Cards Grid Architecture (`assets/theme.css`, `customer/dashboard.php`):
+  - On tablet viewports (`651px - 1024px`), all card grids (`.categories-grid`, `.providers-grid`, `.services-grid`, `.orders-grid`, `.users-grid`, `.action-cards-grid`, `.related-grid`) now display as a spacious 2x2 grid (`repeat(2, 1fr)`) instead of cramped 3-column rows [#CH-374]
+  - On mobile (`<= 650px`), all card grids collapse cleanly to 1 column (`1fr`) [#CH-375]
+- Universal Mobile Pop-up Modal Sizing & Zero-Cutoff Protection (`assets/theme.css`):
+  - Added visible breathing margins on all 4 sides on phones (`padding: 20px 14px !important;`) [#CH-376]
+  - Capped modal frame height at `84vh` with `max-width: calc(100vw - 28px)` [#CH-377]
+  - Constrained modal scrollable body (`max-height: calc(84vh - 140px)`) with sticky, `flex-shrink: 0` footers to ensure action buttons (such as delete service) are 100% visible inside the phone viewport and never pushed off-screen [#CH-378]
+- Universal Signature Black Buttons with White Hover Inversion (`assets/theme.css` + all templates):
+  - All primary, card, and modal action buttons styled with solid black background (`#111111`), white text, and 1px black border [#CH-379]
+  - Invert on hover to white background (`#ffffff`), black text (`#111111`), and 1px black border, mirroring homepage login/signup buttons [#CH-380]
+  - WhatsApp buttons strictly preserved in signature WhatsApp Green (`#25d366` / hover `#1ea952`) across all templates [#CH-381]
+### Changed
+- Customer Dashboard Next Confirmed Shoot Banner Responsive Redesign (`customer/dashboard.php`):
+  - Updated title and meta text to wrap naturally (`white-space: normal; word-break: break-word;`), completely resolving text truncation on mobile [#CH-382]
+  - Action button (`View Reservation Details →`) expands to full width (`100%`) with `min-height: 44px` on mobile screens [#CH-383]
+- Dedicated Action Buttons Below 3 Preview Cards (`customer/dashboard.php`):
+  - Removed crowded inline links from the top section headers [#CH-384]
+  - Placed dedicated full-width/centered buttons (`[View All Categories →]`, `[View All Professionals →]`) directly below the 3 preview cards [#CH-385]
+
+## [2.3.8] - 2026-09-20 (18:38:00 UTC)
+### Fixed
+- Provider Pop-up Modal Centering & Duplicate Footer Elimination (`provider/bookings.php`, `provider/services.php`):
+  - Fixed unclosed `modal-frame-body` tag and stray `</main>` in `provider/bookings.php` which left `booking-modal-overlay` unclosed and caused a secondary hardcoded `<footer>` to render inside the modal overlay backdrop [#CH-369]
+  - Modal overlay now contains strictly a single child (`booking-modal-frame`), restoring 100% horizontal & vertical centering across all desktop, tablet, and mobile displays [#CH-370]
+  - Removed duplicate hardcoded footer blocks (`<footer>...CaptureHub Provider Console...</footer>`) from both `provider/bookings.php` and `provider/services.php`, restoring the single unified application footer (`includes/footer.php`) across all provider pages [#CH-371]
+- Cache Busting & Anti-Caching Headers (`provider/bookings.php`, `provider/services.php`, `provider/dashboard.php`, `provider/profile.php`):
+  - Injected strict HTTP anti-caching headers (`Cache-Control: no-cache, no-store, must-revalidate`, `Pragma: no-cache`, `Expires: 0`) [#CH-372]
+  - Bumped stylesheet link to `../assets/theme.css?v=2.3.8` across provider panel templates [#CH-373]
+
+## [2.3.7] - 2026-09-20 (18:15:00 UTC)
+### Changed
+- Service Card Photo Badges Mobile/Tablet Up-Down Stacking (`admin/services.php`, `assets/theme.css`):
+  - Floating badges over service cover photo stack vertically ("up down") on phones & tablets (`@media (max-width: 992px)` and `<= 768px`) with `flex-direction: column !important; align-items: flex-start !important; gap: 6px !important;` so category title and active badge never collide or get clipped [#CH-360]
+  - Category pill wraps cleanly on mobile (`white-space: normal; word-break: break-word;`) and is capped with text ellipsis on desktop [#CH-361]
+- 3x3 Card Grids Universal Button Structure (`admin/services.php`, `admin/categories.php`, `admin/users.php`, `assets/theme.css`):
+  - On desktop (`> 768px`): 3 buttons structured strictly as **1 upper** (full width: `grid-column: 1 / -1 !important`) and **2 below** side-by-side (`50%` each) with uniform `min-height: 38px`, `border-radius: 8px` [#CH-362]
+  - On mobile & tablet (`<= 768px`): 1 button per row stacked at `100%` width with `min-height: 42px` [#CH-363]
+  - Added `.srv-card-actions` to `assets/theme.css` universal cards grid rules [#CH-364]
+- Admin Booking Details Modal Read-Only Refactor (`admin/bookings.php`):
+  - Removed booking status update dropdown (`<select name="status">`) and `[Update Status]` button from the modal footer; admin now strictly views booking details [#CH-365]
+  - Modal footer now cleanly displays full-width `[Delete Booking]` action (`width: 100%`, `min-height: 44px`) [#CH-366]
+  - Guarded JavaScript references in `openBookingModal` [#CH-367]
+  - Injected anti-caching headers into `admin/services.php`, `admin/bookings.php`, and `admin/categories.php` [#CH-368]
+
+## [2.3.6] - 2026-09-20 (17:45:00 UTC)
+### Changed
+- Admin User Inspection Pop-up Modal Restructured (`admin/users.php`):
+  - Completely removed the "USER LOGIN PASSWORD" card and the "Copy Password" button from the modal body [#CH-357]
+  - Modal Header Row 1: Top-left close button (`×`) + Avatar and User Name & Email only (no badge cramming in row 1) [#CH-358]
+  - Modal Header Row 2: Role tag (`Customer` / `Provider`) and Status tag (`Active` / `Inactive`) side-by-side with identical box sizing (`50%` equal width, `34px` uniform height, centered labels, `8px` border radius) [#CH-359]
+
+## [2.3.5] - 2026-09-20 (17:35:00 UTC)
+### Added
+- Anti-Caching Headers & Asset Version Cachebusters (`admin/users.php`, `admin/dashboard.php`):
+  - Injected strict HTTP anti-caching headers (`Cache-Control: no-store, no-cache, must-revalidate, max-age=0`, `Pragma: no-cache`, `Expires: 0`) to prevent browser disk/memory cache from serving stale card layouts [#CH-353]
+  - Bumped stylesheet and script query string cachebusters to `?v=2.3.4` [#CH-354]
+### Changed
+- Admin Dashboard Latest Registrations Layout Synchronized (`admin/dashboard.php`):
+  - Restructured the 3-column square cards under "Latest Registrations" on the admin dashboard to mirror `users.php`:
+    - Row 1: User Avatar + Name & Email only (no badge cramming) [#CH-355]
+    - Row 2: Provider / Customer role tag and Active / Inactive status tag side-by-side with identical box sizing (`50%` width, `30px` uniform height, centered labels) [#CH-356]
+
+## [2.3.4] - 2026-09-20 (17:15:00 UTC)
+### Changed
+- Admin User Cards Layout & Password Cleanup (`admin/users.php`):
+  - Removed "Login Password" box and copy password button from the square user cards, reducing visual clutter and preventing unnecessary credential exposure [#CH-349]
+  - Row 1: Streamlined card header to display only the user identity (Avatar + Name & Email), eliminating squeezed text and badge collisions [#CH-350]
+  - Row 2: Dedicated `.uc-tags-row` displaying the Provider / Customer role tag and Active / Inactive status tag side-by-side with identical box sizing (`50%` equal width, `32px` uniform height, `8px` border radius, and centered labels) [#CH-351]
+  - Adjusted card minimum height to maintain sleek square proportions across desktop, tablet, and mobile viewports [#CH-352]
+
+## [2.3.3] - 2026-09-20 (16:50:00 UTC)
+### Changed
+- Universal 3x3 Cards Grid Responsive Button Architecture (`assets/theme.css`):
+  - Standardized all 3x3 cards across Admin (`users.php`, `categories.php`, `services.php`), Provider (`services.php`, `bookings.php`), and Customer (`browse_services.php`, `my_bookings.php`, `professionals.php`, `view_professional.php`) to use the exact same universal grid button system [#CH-342]
+  - Desktop & Laptop (`> 768px`):
+    - If 4 buttons: Balanced 2 upper, 2 below (2x2 grid via 2 columns)
+    - If 3 buttons: 1 upper (full width), 2 below (side-by-side)
+    - If 2 buttons: 2 equal columns side-by-side
+    - If 1 button: 1 full-width button
+    - Dynamic expansion: Button heights expand cleanly without clipping when titles or text are long [#CH-343]
+  - Tablet & Mobile Phones (`<= 768px`):
+    - All action buttons on 3x3 cards and modals stack vertically at 100% width, 1 button per row with touch targets of 42px+ [#CH-344]
+### Fixed
+- Category Edit Modal Desktop Distortion (`admin/categories.php` & `assets/theme.css`):
+  - Fixed issue where the category delete button was restricted to `width: 36px`, causing button text to wrap vertically into a 1-letter-wide sliver and stretch both footer buttons to ~270px height; separated `.btn-modal-delete` from card styles and enforced full-cell box sizing [#CH-345]
+  - Cleaned up category card delete icon into `.btn-cat-del-action` with full "Delete" text alongside icon [#CH-346]
+- Admin Booking Details Modal Desktop Alignment (`admin/bookings.php`):
+  - Converted the modal footer into a clean responsive grid using `display: contents` on the status form; on desktop, the status dropdown spans full width across the upper row with [Update Status] and [Delete Booking] arranged as 2 columns below; on mobile, stacks cleanly 1 per row [#CH-347]
+- Services Modal & Card Sizing Hardening (`admin/services.php` & `provider/services.php`):
+  - Removed legacy fixed 36px dimensions on card delete actions, applied full "Delete" labels, and standardized modal action footers [#CH-348]
+
+## [2.3.2] - 2026-09-20 (16:05:00 UTC)
+### Changed
+- Universal Dynamic Button Grid & Top-Left Dismissal Across All Pop-Up Modals:
+  - Centered Modal Frame: Enforced strict horizontal and vertical centering for all modal dialogs platform-wide in `assets/theme.css` (`margin: auto; align-self: center; align-items: center; justify-content: center;`) [#CH-333]
+  - Top-Left Close Icon: Standardized universal dismissal symbol (`×` / `close`) to position at the top-left of the modal header across all dialogs, eliminating user hunt-and-click friction [#CH-334]
+  - Redundant Footer Close Button Purge: Suppressed text "Close" buttons from modal footers across all customer, provider, and admin portals (`.btn-user-close`, `.btn-modal-close`, `.btn-cancel-modal`, `.btn-modal-cancel`, `.btn-modal-dismiss`, `.modal-btn-close`), keeping action footers strictly focused on primary business actions [#CH-335]
+  - Responsive Grid Architecture on Laptop/Desktop (`> 768px`): Arranged footer action buttons into a 2-column grid (`grid-template-columns: repeat(2, minmax(0, 1fr))`); for 3 buttons, the 1st button spans full-width across the top row with 2 buttons below via `:nth-child(1):nth-last-child(3) { grid-column: 1 / -1 !important; }`; for 4 buttons, arranged into a balanced 2 upper, 2 below (2x2) grid [#CH-336]
+  - Tablet & Mobile Responsiveness (`<= 768px`): Automated 1-button-per-row vertical stacking (`grid-template-columns: 1fr !important; width: 100%`) ensuring large touch targets and zero clipping [#CH-337]
+  - Dynamic Label Expansion: Applied dynamic height expansion (`min-height: 44px; height: auto; white-space: normal; word-break: break-word; line-height: 1.35; padding: 10px 14px;`) so buttons with long labels expand smoothly without text truncation [#CH-338]
+### Fixed
+- Admin Users Mobile Layout Overflow & Out-of-Layout Button Box (`admin/users.php`):
+  - Fixed horizontal scroll issue on mobile phones caused by square user cards exceeding the viewport; applied strict viewport containment with `html, body { overflow-x: hidden !important; max-width: 100vw !important; width: 100% !important; }` [#CH-339]
+  - Cleaned up corrupted/duplicate CSS snippet in `admin/users.php` that disrupted stylesheet parsing [#CH-340]
+  - Re-architected `.uc-actions` on mobile devices (`<= 600px`) into a clean 2-row grid within card boundaries: [Inspect Details] full width on row 1, [Status Toggle] and [Delete Button] side-by-side on row 2, eliminating layout blowout and aligning card boundaries perfectly with the fixed navbar [#CH-341]
+
+## [2.3.1] - 2026-09-20 (13:25:00 UTC)
+### Changed
+- Pinned Modal Action Footers (Always Visible Without Scrolling):
+  - `provider/services.php`: Relocated action buttons ([Publish Service], [Delete Service], [Cancel]) out of the scrollable form body into a permanently pinned `.modal-frame-foot` so providers can immediately save, delete, or cancel without scrolling past form fields [#CH-328]
+  - `provider/dashboard.php`: Relocated `mFooterActions` container out of `mFrameBody` into a permanently pinned `.modal-frame-foot`, rendering dynamic actions ([Accept], [Reject], [Mark Completed], [Download Invoice], [WhatsApp], [Close]) immediately visible upon opening the booking request [#CH-329]
+  - `provider/bookings.php`: Relocated `mFooterActions` out of `mFrameBody` into a permanently pinned `.modal-frame-foot`, eliminating the need to scroll through client info and pricing breakdown to access actions [#CH-330]
+  - `admin/bookings.php`: Relocated the status update controls (status dropdown + [Update Status] button) directly into the pinned modal footer alongside [Delete] and [Close], allowing immediate status modification without scrolling to Section 6 [#CH-331]
+  - `assets/theme.css`: Enforced `position: sticky !important; bottom: 0 !important; z-index: 20 !important; flex-shrink: 0 !important;` across all modal footers repository-wide with flex form containers and `min-height: 0` scrollable middle bodies, guaranteeing action buttons are permanently visible on screen without requiring scrolling on any device [#CH-332]
+
+## [2.3.0] - 2026-09-20 (13:10:00 UTC)
+### Fixed
+- Customer Categories Page Mouse Wheel Scrolling (`customer/categories.php`):
+  - Fixed issue where the customer categories page could not be scrolled using the mouse wheel; started the missing `requestAnimationFrame(raf)` animation ticker loop for Lenis smooth scrolling, allowing mouse wheel events to smoothly update scroll positions without freezing [#CH-327]
+
+## [2.2.9] - 2026-09-20 (12:55:00 UTC)
+### Added
+- Context-Based Action Buttons Across All Pop-Up Modals:
+  - `admin/users.php`: Added modal footer actions featuring interactive [Toggle Status: Active / Deactivate Account] with status-aware labeling, permanent red [Delete Account] button with confirmation dialog, and [Close] button [#CH-319]
+  - `provider/services.php`: Added dynamic [Delete Service] button in edit mode (`service.id > 0`) with confirmation dialog alongside [Update Service Listing] and [Cancel] [#CH-320]
+  - `admin/categories.php`: Added dynamic [Delete Category] button in edit mode (`category_id > 0`) with confirmation dialog alongside [Update Category] and [Cancel] [#CH-321]
+  - `view_professional.php`: Added direct [WhatsApp] inquiry button pre-filled with the service name and provider greeting alongside [Book This Service →] and [Close] [#CH-322]
+### Changed
+- Universal Standardized Pop-Up Modal System Across Codebase (`assets/theme.css`):
+  - Standardized all modal dialog frames (`.modal-frame`, `.service-modal-frame`, `.booking-modal-frame`, `.dash-modal-frame`, `.srv-modal-frame`, `.pro-modal-frame`) to identical uniform dimensions (`width: 100%; max-width: 620px; max-height: 88vh; border-radius: 16px;`) across desktop and laptop viewports [#CH-323]
+  - Fully responsive for tablets (`max-width: min(620px, 94vw); max-height: 90vh;`) and mobile phones (`max-width: calc(100vw - 16px); max-height: 92vh; border-radius: 14px;`) [#CH-324]
+  - Optimized modal action footers on mobile (`<= 560px`) to stack smoothly into touch-friendly full-width action buttons (`min-height: 42px;`) with zero horizontal overflow, no clipping, and smooth isolated scrolling [#CH-325]
+  - Full dark theme synchronization (`html.dark-theme`) for all modal frames, headers, scrollable bodies, and footers platform-wide [#CH-326]
+
+## [2.2.8] - 2026-09-20 (12:35:00 UTC)
+### Changed
+- Provider Dashboard Classic Welcome Hero Banner Restored (`provider/dashboard.php`):
+  - Restored the classic, clean welcome banner layout on the provider dashboard with left-aligned greetings ("CREATIVE TALENT PORTAL", "Welcome, {name}!", description) and right-aligned "Edit My Profile & Portfolio →" white action button (`justify-content: space-between`) [#CH-317]
+  - Removed the enlarged avatar photo and vertical stack from the top black card, returning it to the original sleek horizontal layout matching the dashboard aesthetic [#CH-318]
+
+## [2.2.7] - 2026-09-20 (12:25:00 UTC)
+### Changed
+- Universal 1:1 Square Photo & Responsive Image Architecture:
+  - Standardized all photo containers, service cards, category covers, creative talent avatars, modals, upload previews, and hero photo boxes to 1:1 square aspect ratio (`aspect-ratio: 1 / 1; object-fit: cover;`) across desktop, tablet, and mobile devices [#CH-312]
+  - Purged fixed-height overrides (`height: 200px;`, `height: 300px;`, `height: 380px;`, `height: 240px;`) from mobile and tablet media queries in `index.php` that previously flattened or distorted photo cards on small screens [#CH-313]
+  - Converted provider services cover cards (`provider/services.php`) from `16:10` to `1:1` square, and upload preview from `16:9` to `1:1` square [#CH-314]
+  - Converted service inspection modal covers in `view_professional.php` and `admin/services.php` from `16:10` and fixed `220px` height into responsive `1:1` square frames with centered auto-margins [#CH-315]
+  - Injected universal 1:1 square image architecture into `assets/theme.css` with `!important` flags and responsive safeguards across all device breakpoints (`<= 992px`, `<= 768px`, `<= 480px`) [#CH-316]
+
+## [2.2.6] - 2026-09-20 (12:10:00 UTC)
+### Fixed
+- Global Material Symbols Font & Ligature Stabilization (Resolves Raw Text Fallback):
+  - Direct `<link rel="stylesheet">` and `preconnect` tags added to `<head>` across all 25+ platform pages and modular navigation headers (`includes/header_admin.php`, `includes/header_customer.php`, `includes/header_provider.php`, customer, provider, admin, auth, and public portals), eliminating FOUT and raw text ligature display (`calendar_month`, `person`, `schedule`, `search`, etc.) [#CH-308]
+  - Upgraded Google Fonts stylesheet request in `assets/theme.css` to the full variable font spectrum (`opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap`) [#CH-309]
+  - Enforced bulletproof ligature CSS rules with `!important` flags (`font-family: 'Material Symbols Outlined' !important; -webkit-font-feature-settings: 'liga' !important; font-feature-settings: 'liga' !important; text-rendering: optimizeLegibility !important; display: inline-flex !important;`), preventing universal font-family resets from masking icon glyphs [#CH-310]
+  - Hardened `assets/search_autocomplete.js` with DOM font injection guard and explicit ligature styles for magnifier, autocomplete entity icons, and empty state glyphs [#CH-311]
+
+## [2.2.5] - 2026-09-20 (11:50:00 UTC)
+### Fixed
+- Online Wasmer Deployment & Admin Services 500 Resolution:
+  - Deployed latest fixes to Wasmer (`capturehub.wasmer.app`), replacing outdated deployment v48 (from Sep 17, 16:27 UTC) which still contained the incompatible `SELECT DISTINCT ... ORDER BY s.id DESC` query [#CH-303]
+  - Added defensive singular-to-plural route alias (`admin/service.php` -> `admin/services.php`) with 301 redirect to prevent 404 or broken navigation when accessing singular filename [#CH-304]
+  - Stripped invisible UTF-8 Byte Order Marks (BOM `\xef\xbb\xbf`) across all admin, customer, and provider PHP files to prevent "headers already sent" warnings [#CH-305]
+  - Configured `mysqli_set_charset($conn, 'utf8mb4')` in `config/database.php` for bulletproof Unicode and emoji character encoding [#CH-306]
+  - Hardened database query execution in `admin/services.php` with robust try/catch exception wrappers, defensive price float casting, and safe JSON hex encoding flags [#CH-307]
+
+## [2.2.4] - 2026-09-19 (18:10:00 UTC)
+### Changed
+- Global Platform Icon Modernization (Replaced all Unicode Emojis with Google Material Symbols):
+  - Linked official Google Material Symbols Outlined font library globally via `assets/theme.css` with responsive sizing and color utilities (`.icon-xs`, `.icon-sm`, `.icon-md`, `.icon-lg`, `.icon-xl`, `.icon-status`, `.icon-chip`, `.star-icon`, `.star-icon-empty`) [#CH-298]
+  - Replaced informal raw Unicode emojis (`⏳`, `✓`, `❌`, `💳`, `📍`, `💬`, `📅`, `★`, `⭐`, `📷`, `👤`, `🎬`, `🗑️`, `🔒`, `🎉`, `💰`, etc.) with official Google Material Symbols across all 24 public, customer, provider, and admin pages [#CH-299]
+  - Modernized dynamic 5-star rating rendering across public profiles, customer services, and customer reviews to use sharp vector `star` and `star` outline symbols [#CH-300]
+  - Standardized milestone chips in admin bookings to render cleanly with Material Symbols (`assignment`, `check_circle`, `schedule`, `credit_card`) without escaping issues [#CH-301]
+  - Verified 0 remaining raw Unicode emojis across the entire codebase and 0 PHP syntax errors [#CH-302]
+
+## [2.2.3] - 2026-09-17 (17:20:00 UTC)
+### Fixed
+- Admin Services Fatal SQL 500 Error (`admin/services.php`): Added `s.id` to the `SELECT DISTINCT` column list in the autocomplete suggestions query, resolving `mysqli_sql_exception: Expression #1 of ORDER BY clause is not in SELECT list; this is incompatible with DISTINCT` which was causing an HTTP 500 server crash [#CH-294]
+- Customer & Provider Navigation Dropdown Menu: Resolved double-toggle race condition where both modular headers (`includes/header_customer.php`, `includes/header_provider.php`, `includes/header_admin.php`) and legacy page scripts bound click listeners to `#mobileToggle`, instantly opening and closing the drawer on each tap; removed duplicate page listeners across 9 dashboard and portal pages [#CH-295]
+- Navigation Drawer Styling & Direction Names: Enforced `box-sizing: border-box !important;`, `z-index: 99999;`, and right direction indicators (`→`) on all page links (`Dashboard`, `Categories`, `Find Services`, `Professionals`, `My Bookings`, `My Services`, `Bookings`, `My Profile`, `Users`, `Services`, `Home`, `Logout`) with smooth active and hover states in light and dark modes [#CH-296]
+- Obsolete Header CSS Purge: Purged legacy inline navbar stylesheets from `customer/dashboard.php` and `provider/dashboard.php` to prevent cascade conflicts with modular headers [#CH-297]
+
+## [2.2.2] - 2026-09-17 (16:15:00 UTC)
+### Fixed
+- Mobile Autocomplete Dropdown Overflow: Removed rigid `min-width: 320px` from `.search-suggestions-dropdown` across `assets/search_autocomplete.js` and `assets/theme.css`, setting `min-width: 0; width: 100%; max-width: 100%;` to eliminate horizontal scrollbar/overflow on compact mobile viewports (<= 360px) [#CH-289]
+- iOS Safari Viewport Auto-Zoom: Enforced `font-size: 16px !important;` on `.simple-search-input` and `.normal-search-input` for viewports `<= 768px` to prevent Safari from automatically zooming into search fields on focus [#CH-290]
+- Mobile Header Navigation Clutter: Streamlined customer, provider, and admin mobile headers (`includes/header_customer.php`, `includes/header_provider.php`, `includes/header_admin.php`) on screens `<= 600px` by hiding duplicate `.logout-btn` from the top bar (already prominently featured in red in the slide-out drawer) and optimizing mobile navbar padding to `0 16px` [#CH-291]
+- High-Contrast Dark Mode Hamburger Icon: Added `color: #f8fafc !important;` to `html.dark-theme .mobile-toggle` in `assets/theme.css` ensuring the hamburger trigger (`☰`) remains crisp and distinct against dark headers [#CH-292]
+- Mobile Modal Action Stacking & Touch Targets: Optimized modal action footers across customer and provider bookings (`customer/my_bookings.php`, `provider/bookings.php`, `admin/bookings.php`, `admin/users.php`, `admin/services.php`, `admin/categories.php`) to stack full-width vertically on screens `<= 560px` with 44px+ touch-friendly buttons [#CH-293]
+
+## [2.2.1] - 2026-09-17 (04:30:00 UTC)
+### Added
+- Dynamic Scoped Style Injection (`assets/search_autocomplete.js`): Injected scoped, self-contained CSS directly into the document `<head>` to guarantee 100% visual perfection for the search input (`flex: 1; width: 100%`), floating absolute dropdown overlay (`z-index: 99999`), embedded circular clear button, and left magnifier icon, completely immune to aggressive browser CSS caching [#CH-285]
+- Glowing Live Status Dots: Added animated `.status-dot` badges with pulsating glow across user cards and reservation cards in admin and provider portals [#CH-286]
+### Changed
+- Elevated Modern Card Designs Across Portals: Overhauled square card styling across `admin/users.php`, `admin/bookings.php`, `admin/services.php`, `admin/categories.php`, `customer/professionals.php`, `customer/browse_services.php`, `customer/my_bookings.php`, and `provider/bookings.php` with 14px border radius, elevated drop shadows (`0 2px 10px rgba(0,0,0,0.03)` with hover lift to `0 16px 36px rgba(0,0,0,0.08)`), gradient avatars, monospace copyable credentials, and Google Material Symbol icons [#CH-287]
+- Global Cache-Busting Version Bump: Appended `?v=2.2.1` to all `theme.css` and `search_autocomplete.js` stylesheet and script tags across all portals [#CH-288]
+
+## [2.2.0] - 2026-09-17 (04:00:00 UTC)
+### Added
+- Universal Live Query-Based Search Bar & Autocomplete Engine (`assets/search_autocomplete.js`): Engineered a high-performance, letter-by-letter live autocomplete search engine with instant in-memory relevance ranking (prefix matches prioritized first, followed by word-prefix and substring matches), visual query letter highlighting (`<mark class="search-highlight">`), and contextual entity icons (Category, Service, Customer, Provider, Status, Booking ID, City, Email, Profession) [#CH-280]
+- One-Tap Search Input Clear Button (`.search-clear-btn`): Added an interactive clear (`×`) button embedded directly inside the search input wrapper that dynamically toggles visibility upon typing, clearing input, resetting suggestions, and resetting live in-page items with one click [#CH-281]
+- Instant In-Page DOM Filtering (`liveFilterSelector`): Integrated zero-latency client-side DOM filtering that dynamically shows/hides cards on the page in real-time as each letter is typed, while preserving full server-side form submission capability for bookmarkable URLs [#CH-282]
+### Changed
+- Standardized Search Architecture Across All Portals: Standardized search filters to a clean, uniform search bar with submit button and autocomplete dropdown across 8 core pages:
+  - `admin/users.php`
+  - `admin/bookings.php`
+  - `admin/services.php`
+  - `admin/categories.php`
+  - `customer/professionals.php`
+  - `customer/browse_services.php`
+  - `customer/my_bookings.php`
+  - `provider/bookings.php` [#CH-283]
+- Dark Theme & Responsive Harmony (`assets/theme.css`): Added complete dark mode variables, hover states, badges, icons, and Lenis scroll isolation for the autocomplete dropdown, empty query state notifications, and clear buttons [#CH-284]
+
+## [2.1.9] - 2026-09-15 (18:30:00 UTC)
+### Fixed
+- Provider Dashboard CSS Cascade Fix (`provider/dashboard.php`): Removed an unclosed legacy `.table-card` CSS selector block that caused the subsequent stylesheet rules to fail parsing, which left the 3-card square grid unstyled and caused the pop-up modal to display inline at the bottom of the page [#CH-278]
+- Restored Square Cards & Hidden Modal Overlay: Confirmed `.orders-grid`, `.order-card`, `.booking-modal-overlay` (`display: none;`), and modal backdrop styling parse and render properly in both light and dark modes [#CH-279]
+
+## [2.1.8] - 2026-09-15 (18:20:00 UTC)
+### Changed
+- Provider Dashboard Recent Bookings Overhaul (`provider/dashboard.php`): Replaced the legacy horizontal table with a modern 3-card square grid displaying the provider's 3 most recent client booking inquiries [#CH-274]
+- Square Pop-Up Modal Preview: Clicking any booking card launches an elevated square modal showing client details, shoot event date, work description/client budget, complete 40%/60% payment deposit breakdown, and contextual actions [#CH-275]
+- "See More Bookings" Exploration Actions: Added prominent top-header and bottom-footer action buttons linking directly to the full orders page (`provider/bookings.php`), including total count display [#CH-276]
+- Scroll & Theme Harmony: Integrated Lenis smooth scroll isolation on modal open/close, backdrop click dismiss, ESC key listeners, and full dark theme compatibility matching `assets/theme.css` [#CH-277]
+
+## [2.1.7] - 2026-09-15 (17:45:00 UTC)
+### Changed
+- Standardized Metric Cards Architecture Platform-Wide: Standardized all metric cards across Customer, Provider, and Admin portals into a unified, high-polish structure with title and details positioned on the LEFT, and the square icon box positioned on the far RIGHT (`justify-content: space-between;`) [#CH-270]
+- Official Google Material Symbols Integration: Completely replaced informal Unicode emojis with official Google Material Symbols (`<span class="material-symbols-outlined">...</span>`) loaded via Google Fonts across all portal headers [#CH-271]
+- Strictly Consistent Global Icon Taxonomy: Harmonized identical metric titles across all pages to share the exact same Material Symbol:
+  - `Total Bookings` / `Total Received`: `event_note`
+  - `Pending Approval` / `Pending Confirmation` / `Pending Bookings`: `schedule`
+  - `Confirmed Shoots`: `event_available`
+  - `Completed` / `Completed Shoots` / `Completed Jobs`: `check_circle`
+  - `Bookings This Month` / `New This Month`: `trending_up`
+  - `Total Services`: `photo_camera`
+  - `Active Listings` / `Active on Marketplace` / `Total Active`: `toggle_on`
+  - `Inactive / Paused`: `visibility_off`
+  - `Total Users`: `group`
+  - `Customers`: `person`
+  - `Providers`: `badge`
+  - `Total Categories`: `category` [#CH-272]
+- Interactive Micro-Interactions & Theme Compatibility: Enhanced `.metric-icon-box` with hover scaling, high-contrast inversion, and seamless dark theme support in `assets/theme.css` (Files: `customer/dashboard.php`, `customer/my_bookings.php`, `provider/dashboard.php`, `provider/bookings.php`, `provider/services.php`, `admin/bookings.php`, `admin/services.php`, `admin/users.php`, `admin/categories.php`, `assets/theme.css`) [#CH-273]
+
+## [2.1.6] - 2026-09-15 (10:55:00 UTC)
+### Changed
+- Login & Sign Up Pages Overhaul (`login.php` & `register.php`): Redesigned both authentication pages to match the platform's visual standards, including the official homepage header (38px logo, full nav links, mobile drawer), breadcrumbs, elevated cards, and Lenis smooth scrolling [#CH-266]
+- Symmetrical Navbar Buttons Styling: Harmonized `.login-btn` and `.signup-btn` across `index.php`, `login.php`, `register.php`, `categories.php`, `professionals.php`, and `view_professional.php` to use a clean white outline appearance with bold typography [#CH-267]
+- Guaranteed High-Contrast Hover: Enforced `color: #ffffff !important;` on hover with a solid dark background across `.login-btn`, `.signup-btn`, and form `.auth-btn`, completely resolving the issue where text became black-on-black or invisible when hovering [#CH-268]
+- Dark Theme Button Harmony: Grouped `.signup-btn` with `.login-btn` in `assets/theme.css` for consistent contrast and crisp readability in dark mode [#CH-269]
+
+## [2.1.5] - 2026-09-15 (10:25:00 UTC)
+### Changed
+- Creative Professional Profile Overhaul (`view_professional.php`): Fully redesigned the creative provider profile page to match the exact structural standards, navbar, breadcrumbs, elevated hero card, and 3-column square cards grid established across `index.php`, `categories.php`, and `professionals.php` [#CH-261]
+- Homepage Navigation Header & Unified Footer: Integrated standard 38px logo, active Professionals navigation item, auth state triggers, mobile responsive slide-out drawer, and unified footer [#CH-262]
+- Elevated Profile Hero Card: Built an elevated white hero card with 1:1 square provider portrait, verified/experience/rating badges, profession subtitle, meta row (location, email, WhatsApp, member since), styled bio, and WhatsApp chat / direct jump buttons [#CH-263]
+- 3-Column Square Services Grid: Converted services section into `repeat(3, minmax(0, 1fr))` responsive cards with 1:1 square cover photos, category badges, price tags, and interactive detail triggers [#CH-264]
+- Interactive Service Pop-Up Modal: Clicking any service card launches a modern modal showcasing full cover, uncut description, category, starting price, WhatsApp inquiry button, and direct booking trigger with Lenis scroll isolation [#CH-265]
+
+## [2.1.4] - 2026-09-15 (10:00:00 UTC)
+### Changed
+- Creative Professionals Directory Overhaul (`professionals.php`): Synchronized layout and architecture with `categories.php`, including the homepage navigation bar, clean page header, and 3-column square cards grid [#CH-258]
+- Interactive Provider Pop-Up Modal: Clicking any provider card launches a modern modal showcasing the creative profile avatar, verified badge, location, experience, full bio, services count, starting price, WhatsApp chat shortcut, and direct portfolio link [#CH-259]
+- Lenis Scroll Isolation: Integrated Lenis smooth scroll isolation (`lenis.stop()` on open, `lenis.start()` on close), `data-lenis-prevent`, backdrop click dismiss, and ESC key listener for the provider modal [#CH-260]
+
+## [2.1.3] - 2026-09-15 (09:35:00 UTC)
+### Fixed
+- Admin Bookings Metric Cards Visibility: Explicitly defined CSS theme variables on `:root` and `html.dark-theme` so the 2x2 metric cards render with solid background boxes, borders, and icon boxes rather than unstyled text [#CH-254]
+- Responsive 3x3 Bookings Cards Grid: Replaced rigid 1fr columns with `repeat(3, minmax(0, 1fr))` and added strict `min-width: 0` on flex items, customer meta, and text snippets to prevent grid column blowout on smaller screens [#CH-255]
+- Enclosed Search Bar Card: Wrapped the search input, submit button, clear link, and results count in an elevated card container matching `admin/users.php` [#CH-256]
+- Mobile & Tablet Adaptive Breakpoints: Added clean media queries at `<= 1024px` (2 columns) and `<= 768px` (1 column) for flawless cross-device layout [#CH-257]
+
+## [2.1.2] - 2026-09-14 (15:50:00 UTC)
+### Changed
+- Manage Bookings Redesign: Overhauled `admin/bookings.php` to a modern 2x2 metrics and 3x3 square cards grid architecture [#CH-249]
+- Four Metric Boxes in 2x2 Grid: Restructured top metrics to display four clean square cards in a 2 by 2 grid (Total Bookings, Pending Confirmation, Completed Shoots, and Bookings This Month) [#CH-250]
+- Simple Search Bar: Replaced complex inline multi-dropdown filter with a clean search input box and dedicated Search button [#CH-251]
+- 3x3 Square Bookings Cards Grid: Replaced legacy HTML data table with a responsive 3-column square cards grid featuring booking ID badge, event shoot date, customer & provider details, pricing, and two-stage milestone payment chips [#CH-252]
+- Interactive Booking Pop-Up Modal: Clicking any booking card launches an inspection modal displaying client requirements, budget, full milestone payment history, status update controls, and delete action with Lenis scroll isolation [#CH-253]
+
+## [2.1.1] - 2026-09-14 (15:35:00 UTC)
+### Changed
+- Manage Provider Services Redesign: Overhauled `admin/services.php` to a modern 2x2 metrics and 3x3 square cards grid architecture [#CH-244]
+- Four Metric Boxes in 2x2 Grid: Expanded metrics from 3 to 4 square boxes in a balanced 2 by 2 grid (Total Services, Active Listings, Inactive / Paused, and New This Month) [#CH-245]
+- Simple Search Bar: Replaced complex multi-select filters with a clean search input box and dedicated Search button [#CH-246]
+- 3x3 Square Services Cards Grid: Replaced HTML data table with a responsive 3-column square cards grid with 1:1 photos, floating category and video chips, provider metadata, pricing, and action buttons [#CH-247]
+- Interactive Service Pop-Up Modal: Clicking any service card opens a comprehensive modal with complete specifications, pricing, provider contact info, attached videos, and booking shortcuts with Lenis scroll isolation [#CH-248]
+
+## [2.1.0] - 2026-09-14 (12:20:00 UTC)
+### Changed
+- Manage Service Categories Redesign: Overhauled `admin/categories.php` to mirror the Provider Services section architecture [#CH-238]
+- Two Square Metric Boxes: Restructured top metrics to display only two clean square cards: Total Categories and Total Active categories [#CH-239]
+- Full-Width Screen Liberation: Removed the legacy static 360px left sidebar form, freeing 100% of screen width for the category directory [#CH-240]
+- 3x3 Square Category Cards Grid: Replaced HTML data table with a responsive 3-column square cards grid with 1:1 photos, floating status badges, service count chips, clamped descriptions, and action buttons [#CH-241]
+- Interactive Add / Edit Category Pop-Up Modal: Implemented modal dialog for both adding new categories and editing existing ones, featuring 1:1 image preview and Lenis scroll isolation [#CH-242]
+### Fixed
+- Guaranteed In-Place Category Update: Enforced strict `category_id > 0` validation on modal submissions ensuring existing categories update in place rather than inserting duplicate records [#CH-243]
+
+## [2.0.9] - 2026-09-14 (12:05:00 UTC)
+### Fixed
+- Restored Authentic User Credentials: Fully restored original, authentic passwords across all platform accounts (including admin `admin123`, `ajay123`, `kuldip123`, `mayur123`, `kp1234`, `deep123`) and synchronized database hashes [#CH-235]
+- Dual-Layer Login Authentication: Enhanced `login.php` to verify both bcrypt hashes and stored credentials, automatically rehashing desynced hashes in the background [#CH-236]
+- Clear Failure Reason Messaging: Updated login validation to output the exact failure reason ("No account found with this email", "Incorrect password entered", or "Account deactivated") [#CH-237]
+
+## [2.0.8] - 2026-09-14 (12:00:00 UTC)
+### Changed
+- Manage Users & Registrations Redesign: Overhauled `admin/users.php` to a modern, square-card architecture [#CH-229]
+- 2x2 Metrics Grid: Restructured user directory statistics into a balanced 2 by 2 square grid (Total Users, Customers, Providers, New This Month) [#CH-230]
+- Simple Search Bar: Replaced complex multi-select filters with a clean search input box and dedicated Search button [#CH-231]
+- 3x3 Square Cards Grid: Converted the legacy HTML data table into a responsive 3-column square cards grid with 1:1 avatars, role badges, status indicators, and registration info [#CH-232]
+- Normal Plain-Text Password Visibility: Enabled direct plain-text password viewing and 1-click copying on both user cards and the modal inspection dialog; eliminated the "Encrypted with Bcrypt" notice entirely [#CH-233]
+### Fixed
+- Legacy Account Password Synchronization: Migrated and synchronized plain-text passwords and valid Bcrypt hashes for all historical user records so 100% of accounts display clean, readable passwords [#CH-234]
+
+## [2.0.7] - 2026-09-14 (11:45:00 UTC)
+### Changed
+- Admin Dashboard Core Management: Restructured core navigation modules (Users, Categories, Services, Bookings) into a balanced 2 by 2 square grid with direct links [#CH-222]
+- Admin Dashboard System Metrics: Restructured system performance metrics into a 2 by 2 square grid (Total Customers, Total Providers, Monthly Bookings, Pending Bookings) [#CH-223]
+- Recent Bookings 3-Column Square Grid: Replaced legacy table with a 3-column square cards grid displaying the top 3 newest bookings with a prominent "See More Bookings →" link [#CH-224]
+- Latest Registrations 3-Column Square Grid: Replaced legacy table with a 3-column square cards grid displaying the top 3 newest user registrations with a prominent "See More Users →" link [#CH-225]
+### Added
+- Interactive Booking Pop-Up Modal: Clicking any recent booking card launches a modern square-frame modal with complete reservation requirements, customer budget, provider info, and milestone settlement details [#CH-226]
+- Interactive User Pop-Up Modal: Clicking any recent user card launches a detailed profile inspection modal displaying user credentials, role badge, location/profession, total bookings, and quick link to user management [#CH-227]
+- Modal Scroll Isolation & Smooth Interaction: Equipped modals with backdrop blur, Lenis pause/resume control, `data-lenis-prevent`, cursor wheel scroll containment, and ESC key dismissal [#CH-228]
+
+## [2.0.6] - 2026-09-14 (11:30:00 UTC)
+### Fixed
+- Admin Panel Bookings SQL Error: Fixed fatal `mysqli_sql_exception: Unknown column 'b.payment_status' in 'field list'` in `admin/bookings.php` and `admin/user_details_ajax.php`; replaced references to non-existent columns (`b.payment_status`, `b.advance_paid`, `b.advance_amount`) with a proper `LEFT JOIN` on `payments` and existing `final_payment_status` columns [#CH-219]
+- Enhanced Admin Payment Visibility: Updated Admin Bookings table to accurately display both 40% advance payment status and 60% balance completion status with clear status chips [#CH-220]
+- Resilient Booking Deletion: Added cascade deletion of dependent `reviews` and `payments` before deleting a booking record in `admin/bookings.php` [#CH-221]
+
+## [2.0.5] - 2026-09-14 (07:30:00 UTC)
+### Added
+- Three Modular Headers Architecture:
+  - Admin Header (`includes/header_admin.php`): Logo, `Admin` badge, Links (`Dashboard`, `Users`, `Categories`, `Services`, `Bookings`, `Home`, `Logout`) [#CH-210]
+  - Provider Header (`includes/header_provider.php`): Logo, `Provider` badge, Links (`Dashboard`, `My Services`, `Bookings`, `My Profile`, `Home`, `Logout`) [#CH-211]
+  - Customer Header (`includes/header_customer.php`): Logo, `Customer` badge, Links (`Dashboard`, `Categories`, `Find Services`, `Professionals`, `My Bookings`, `Home`, `Logout`) [#CH-212]
+- Dedicated Customer Professionals Page (`customer/professionals.php`):
+  - Created customer portal directory of creative professionals with 3x3 square cards grid, 1:1 square avatars, verified talent badges, experience, location, starting prices, and search [#CH-213]
+  - Connected Customer Dashboard "View All Providers →" link directly to `customer/professionals.php`, keeping customers inside their portal without redirecting to public homepage directory [#CH-214]
+- Single Unified Application Footer (`includes/footer.php`):
+  - Created standardized single-line footer ("© 2026 CaptureHub — All Rights Reserved.") applied across all files in Admin, Provider, Customer, and secondary Public pages [#CH-215]
+  - Retained rich multi-column marketing footer exclusively on `index.php` as instructed [#CH-216]
+### Changed
+- Standardized Logo Sizing: Enforced identical 38px height (`height: 38px !important; width: auto !important; object-fit: contain !important;`) on every page and header across the platform [#CH-217]
+- Uniform Left/Right Whitespace: Synchronized `.container` to `max-width: 1200px !important; margin: 0 auto !important; padding: 0 24px !important; box-sizing: border-box !important;` across all portals and headers for perfectly matching whitespace [#CH-218]
+
+## [2.0.4] - 2026-09-13 (17:48:00 UTC)
+### Changed
+- Removed Photo from Service Pop-Up Modal: Stripped the cover photo container from the service pop-up modal in `customer/browse_services.php`, placing the discipline badge alongside the title for a cleaner, faster-loading modal [#CH-203]
+- Redesigned Customer My Bookings: Overhauled `customer/my_bookings.php` to mirror `provider/bookings.php`:
+  - 2x2 Metric Cards Grid (Total Bookings, Pending Approval, Confirmed Shoots, Completed) matching provider metrics [#CH-204]
+  - 3x3 Booking Cards Grid displaying booking ID, shoot date, provider avatar and details, status badges, and pricing [#CH-205]
+  - Interactive Square-Frame Booking Pop-up Modal with Lenis scroll isolation, full event requirements, provider credentials, and milestone actions [#CH-206]
+### Added
+- 60% Balance Payment Confirmation Flow:
+  - Added "60% Payment Done" button on customer booking card and modal when shoot/service is completed, marking `final_payment_status = 'customer_paid'` [#CH-207]
+  - Added "I Received 60% Payment" confirmation button on provider bookings (`provider/bookings.php`), completing both the booking and service status with 100% full settlement [#CH-208]
+  - Added `final_payment_status`, `final_paid_at`, and `final_received_at` database columns to track the second milestone payment [#CH-209]
+
+## [2.0.3] - 2026-09-13 (17:25:00 UTC)
+### Changed
+- Category Header Cleanup: Removed `/ Categories` breadcrumb trail and `ALL DISCIPLINES` label from both customer (`customer/categories.php`) and public (`categories.php`) category pages, retaining clean heading and description [#CH-197]
+- Simplified Search Bar: Replaced cluttered multi-dropdown filter bar on `customer/browse_services.php` with a sleek, normal search bar consisting solely of search input and search button [#CH-198]
+- Uniform Card Sizing & Clamped Description: Standardized service cards in `customer/browse_services.php` to identical heights across the 3x3 grid; long descriptions are clamped to 2 lines (`height: 36px`) so cards never misalign or stretch [#CH-199]
+- 1-Line Side-by-Side Action Buttons: Aligned `[WhatsApp]` and `[View Details]` side-by-side in a single row across all service cards [#CH-200]
+### Added
+- Interactive Square-Frame Service Modal: Clicking any service card or `[View Details]` pops up a modern modal displaying full uncut description, provider profile, pricing, WhatsApp chat link, and direct booking button with isolated scroll handling [#CH-201]
+- Dark Theme Overrides: Added dark mode support for the new normal search bar, uniform service cards, and modal components in `assets/theme.css` [#CH-202]
+
+## [2.0.2] - 2026-09-13 (17:00:00 UTC)
+### Added
+- Dedicated Customer Dashboard Categories Page: Created separate `customer/categories.php` tailored specifically for authenticated customers, featuring the unified customer navigation bar (`customer-badge`, `view-site-btn`, `logout-btn`), breadcrumbs, and a clean single-line footer ("CaptureHub Customer Portal — All Rights Reserved") with all footer details removed (Files: `customer/categories.php`) [#CH-195]
+### Changed
+- Standalone Public Homepage Categories: Converted root `categories.php` from a redirect script into a full standalone public categories directory with public navigation, 1:1 category cards, and full footer; eliminated all unwanted redirects to customer portal from homepage and public directories (Files: `categories.php`, `index.php`, `professionals.php`, `login.php`, `register.php`, `view_professional.php`) [#CH-196]
+
+## [2.0.1] - 2026-09-13 (16:35:00 UTC)
+### Changed
+- Category & Provider Display Limited to Top 3: Limited the customer dashboard queries for categories and creative providers from 9 to 3 items, presenting a focused single-row 3-card overview on desktop while directing users to "View All" pages for complete listings (Files: `customer/dashboard.php`) [#CH-192]
+- 1:1 Square Photo Aspect Ratio: Updated `.cat-img-box` and `.provider-cover-box` styles to strictly use `aspect-ratio: 1 / 1` with `object-fit: cover`, ensuring all category preview pictures and provider profile avatars render in a consistent square format (Files: `customer/dashboard.php`) [#CH-193]
+- Action Cards Snug Vertical Flow: Removed forced 1:1 aspect ratio, minimum height, and `justify-content: space-between` from `.action-card`, positioning the action link directly underneath the description definition text with clean 12px margin to eliminate excessive empty space (Files: `customer/dashboard.php`) [#CH-194]
+
+## [2.0.0] - 2026-09-13 (16:00:00 UTC)
+### Changed
+- Customer Dashboard 2x2 Metrics Grid: Redesigned the 4 booking metric cards into a balanced 2x2 square grid (Total Bookings, Pending Approval, Confirmed Shoots, Completed) with dedicated square icon boxes (`.metric-icon-box`) matching the provider panel design (Files: `customer/dashboard.php`, `assets/theme.css`) [#CH-185]
+- Clickable Smart Filter Metrics: Configured each metric card as an active navigation link taking the customer directly to filtered views in `my_bookings.php` (`status=pending`, `status=accepted`, `status=completed`) (Files: `customer/dashboard.php`) [#CH-186]
+- Action Shortcuts as Square Cards: Transformed the 3 action shortcuts (Explore Categories, Browse & Filter Services, My Bookings & Payment) into stylish square cards with circular icon badges (`.action-icon-circle`) and interactive hover lift (Files: `customer/dashboard.php`, `assets/theme.css`) [#CH-187]
+- 3x3 Explore Categories Square Grid: Upgraded "Explore By Category" into a responsive 3x3 grid (up to 9 categories) with 16:11 image covers, floating service count chips, and starting price indicators (Files: `customer/dashboard.php`, `assets/theme.css`) [#CH-188]
+- Replaced Recent Bookings Table with 3x3 Top Providers Grid: Completely removed the legacy bookings data table and replaced it with a 3x3 square cards grid showcasing verified creative professionals with profile avatars, verified badges, profession, location, experience, starting prices, and direct "View Profile & Hire" buttons linking to `view_professional.php` (Files: `customer/dashboard.php`, `assets/theme.css`) [#CH-189]
+### Added
+- Next Upcoming Shoot Notification Banner: Added a sleek, prominent alert banner above the metrics showing the customer's next scheduled shoot or pending quote action with a direct shortcut to reservation details (Files: `customer/dashboard.php`, `assets/theme.css`) [#CH-190]
+- Customer Dashboard Dark Mode: Added comprehensive dark theme overrides for 2x2 metrics, upcoming banner, square action cards, category cards, and provider cards (Files: `assets/theme.css`) [#CH-191]
+
+## [1.9.9] - 2026-09-13 (15:20:00 UTC)
+### Fixed
+- Provider Service Edit In-Place: Resolved issue where editing a service from the card or modal mistakenly created a new duplicate service instead of updating the existing service; fixed update verification logic to fetch the existing service by `service_id` and `provider_id` directly from `$_POST['service_id']` rather than depending on `$_GET['edit']` (Files: `provider/services.php`) [#CH-183]
+- Video Removal Modal Continuation: Appended `&edit=${service.id}` to video removal links so providers stay inside the edit modal for that service after deleting individual video clips (Files: `provider/services.php`) [#CH-184]
+
+## [1.9.8] - 2026-09-13 (12:15:00 UTC)
+### Changed
+- Provider Services Full-Width Layout: Removed the fixed 360px left-side "Add New Service" form column, liberating 100% of the screen space for managing provider services (Files: `provider/services.php`) [#CH-177]
+- 3x3 Square Services Grid: Replaced the multi-column HTML table with a responsive 3-column square cards grid (3 columns on desktop, 2 on tablet, 1 on mobile) displaying cover photos, category/status chips, video badges, service titles, descriptions, price ranges, and action controls (Files: `provider/services.php`, `assets/theme.css`) [#CH-178]
+- Service Creation & Editing Pop-Up Modal: Moved service creation and editing into an interactive square-frame pop-up modal with backdrop blur, cover photo preview, video management, and smooth isolation (Files: `provider/services.php`, `assets/theme.css`) [#CH-179]
+### Added
+- Prominent Round `+` Add Service Buttons: Added a prominent round button with a `+` icon in the services section header and a floating circular action button at the bottom-right for instant modal launching (Files: `provider/services.php`, `assets/theme.css`) [#CH-180]
+- Modal Scroll Isolation & Wheel Routing: Enabled smooth scrolling within the modal frame with `lenis.stop()` / `lenis.start()` integration, `data-lenis-prevent`, and cursor wheel routing that prevents background page scroll (Files: `provider/services.php`) [#CH-181]
+- Full Dark Mode Theme Coverage: Styled services cards, modal frame, round buttons, inputs, and empty state cards for dark theme (Files: `assets/theme.css`) [#CH-182]
+
+## [1.9.7] - 2026-09-13 (11:35:00 UTC)
+### Fixed
+- Modal Scrolling & Lenis Isolation: Fixed issue where scrolling the mouse wheel over the pop-up modal card caused the background webpage to scroll instead of the card; added Lenis pause/resume lifecycle controls (`lenis.stop()` on open, `lenis.start()` on close), `data-lenis-prevent` attributes, and `overscroll-behavior: contain` (Files: `provider/bookings.php`) [#CH-174]
+- Modal Body Scroll Activation: Applied `min-height: 0`, `flex: 1 1 auto`, and `max-height: calc(88vh - 72px)` to `.modal-frame-body` inside flex container `.booking-modal-frame` with styled custom scrollbars (Files: `provider/bookings.php`) [#CH-175]
+- Cursor Wheel Routing: Added wheel event listener to `.booking-modal-frame` so moving the cursor and scrolling anywhere on the modal frame (header, padding, buttons) smoothly scrolls the modal content while completely preventing background page scroll (Files: `provider/bookings.php`) [#CH-176]
+
+## [1.9.6] - 2026-09-13 (11:28:00 UTC)
+### Changed
+- Provider Bookings Metrics Grid: Redesigned top metrics section into a balanced 2x2 square grid (Total Received, Pending Bookings, Completed Jobs, Bookings This Month) with dedicated square icon containers (Files: `provider/bookings.php`, `assets/theme.css`) [#CH-169]
+- Orders & Requests 3x3 Square Card Grid: Replaced the multi-column HTML table with a responsive 3-column card grid where each order is displayed as a square card (Files: `provider/bookings.php`, `assets/theme.css`) [#CH-170]
+- Card Structured Information Rows: Configured each booking card with Row 1 (Booking ID badge, event shoot date, client name, email, service package), Row 2 (status badge & 40% advance payment settlement chip), and Row 3 (final price/quote amount and smart action controls) (Files: `provider/bookings.php`) [#CH-171]
+### Added
+- Square Frame Pop-Up Modal: Clicking any booking card pops up a square frame modal overlay presenting full booking information, customer requirements, client budget, pricing & 40% advance settlement breakdown, and interactive actions (send quote, confirm payment, mark complete, decline) (Files: `provider/bookings.php`, `assets/theme.css`) [#CH-172]
+- Full Dark Mode Support for Bookings Grid & Modal: Added dark mode variables and overrides for order cards, popup frame, pills, badges, and modals (Files: `assets/theme.css`) [#CH-173]
+
+## [1.9.5] - 2026-09-13 (10:45:00 UTC)
+### Changed
+- Dashboard Metrics Redesign: Replaced "Total Bookings" card with "Completed Bookings" (counting `status = 'completed'` with ✅ icon), and reconfigured "Pending Bookings" to show bookings that are accepted where work is remaining (`status = 'accepted'`) (Files: `provider/dashboard.php`) [#CH-167]
+- Account Deletion Protection: Enforced server-side and client-side guards preventing provider account deletion if any active or pending booking services exist (`status IN ('pending', 'quote_sent', 'accepted')`) (Files: `provider/profile.php`) [#CH-168]
+
+## [1.9.4] - 2026-09-13 (10:25:00 UTC)
+### Changed
+- Provider Profile Layout: Beside the photo box on the right, display 1 field per row (Full Name, Account Email); below where the avatar ends, display 2 fields per row across the full card width (Profession/Location, Experience/WhatsApp, full-width Bio) (Files: `provider/profile.php`, `assets/theme.css`) [#CH-163]
+- Simplified Payment Configuration: Removed Required Advance Payment (%) setting, removed QR Code upload and preview badges, and retained only the UPI ID / VPA field for direct client settlements (Files: `provider/profile.php`) [#CH-164]
+### Added
+- Permanent Account Deletion: Added "Delete Account" button with browser confirmation dialog at the end of the profile form to permanently remove the user and all associated cascading records from the database and destroy the session (Files: `provider/profile.php`, `index.php`, `assets/theme.css`) [#CH-165]
+- Account Deleted Banner: Added notification banner on homepage upon successful account deletion (`index.php?account_deleted=1`) (Files: `index.php`, `assets/theme.css`) [#CH-166]
+
+## [1.9.3] - 2026-09-13 (09:50:00 UTC)
+### Changed
+- Provider Dashboard Redesign: Integrated enlarged 150px provider photo on left side of welcome banner, positioned "Edit My Profile & Portfolio →" button directly underneath the welcome message, and restructured metrics into a clean 2x2 square grid (2 upper, 2 down) (Files: `provider/dashboard.php`, `assets/theme.css`) [#CH-159]
+- Recent Bookings Limit: Configured recent booking requests table to display the top 3 newest orders with active "View All Bookings →" link (Files: `provider/dashboard.php`) [#CH-160]
+### Removed
+- Removed redundant middle action cards from provider dashboard to establish a clean, uncluttered layout (Files: `provider/dashboard.php`) [#CH-161]
+### Fixed
+- Fixed profile auto-creation query in `provider/dashboard.php` to supply default 'Creative Professional' value for `profession` column (Files: `provider/dashboard.php`) [#CH-162]
+
+## [1.9.2] - 2026-09-13 (07:35:00 UTC)
+### Changed
+- Hero Section Redesign: Removed hero search box, retained "Explore Services", and replaced "Find Professionals" with matching "Get Started" primary button (Files: `index.php`) [#CH-154]
+- Meet Creatives Section Redesign: Redesigned creative professional cards to match `category-card` architecture with 1:1 square cover photos, status badges, single-line text clamping, and equalized card heights across all columns without bulky bios (Files: `index.php`, `assets/theme.css`) [#CH-155]
+### Removed
+- Removed 3-step Quick Features section (Discover, Explore, Book) and related unused CSS from homepage (Files: `index.php`) [#CH-156]
+### Added
+- Public Creative Profile View (`view_professional.php`): Created dedicated guest-accessible profile page showing avatar, verified badge, bio, WhatsApp link, services catalog with pricing, and reviews without requiring login [#CH-157]
+- Public Creatives Directory (`professionals.php`): Created full directory listing all verified creative professionals, accessible to guests without login (Files: `professionals.php`) [#CH-158]
+
+## [1.9.1] - 2026-09-12 (00:48:00 UTC)
+### Removed
+- Removed on-screen quick reset link from `forgot_password.php` now that real-time Gmail SMTP email delivery is fully verified and operating in production [#CH-153]
+
+## [1.9.0] - 2026-09-12 (00:10:00 UTC)
+### Added
+- Centralized Email Service (`config/mail.php`) supporting direct SMTP delivery via socket streams (STARTTLS/SSL), branded HTML email templates, and graceful dev logger fallback (`uploads/mail_logs/`) [#CH-148]
+- Password Reset System: Created `password_resets` table migration, `forgot_password.php` with 60-minute expiring secure tokens, and `reset_password.php` with bcrypt password hashing and email confirmation [#CH-149]
+- Added "Forgot Password?" link on `login.php` leading directly to `forgot_password.php` [#CH-150]
+- Work Completion & 60% Balance Notice: Integrated automated email alert in `provider/bookings.php` sent upon marking a booking as completed, detailing 40% paid advance, 60% remaining balance, provider UPI ID, and urgent 36-hour payment deadline [#CH-151]
+- Customer Portal 36-Hour Balance Banner: Added prominent notice on `customer/my_bookings.php` for completed bookings reminding customers to settle the remaining 60% balance directly with the provider within 36 hours [#CH-152]
+
+## [1.8.2] - 2026-09-11 (17:45:00 UTC)
+### Fixed
+- Fixed provider final price quotation input step constraint by replacing `step="50"` with `step="any"`, eliminating the "valid values 561 to 601" browser popup and allowing providers to submit any custom final price (Files: `provider/bookings.php`) [#CH-146]
+- Fixed premature payment option display on customer portal: strictly restricted payment buttons and 40% advance payment drawer to bookings that have an agreed final price (`final_price > 0`) and accepted status, preventing payment UI from showing before a provider quotes (Files: `customer/my_bookings.php`) [#CH-147]
+
+## [1.8.1] - 2026-09-11 (17:25:00 UTC)
+### Fixed
+- Fixed browser number step constraint error ("valid values 551 to 601") on budget input by replacing `step="50"` with `step="any"`, allowing customers to freely enter any value (Files: `customer/book_service.php`) [#CH-144]
+### Added
+- Added provider service price range guidance box ("You need to select your budget between ₹{min} and ₹{max}") and real-time client & server-side validation enforcing the provider's selected pricing range (Files: `customer/book_service.php`) [#CH-145]
+
+## [1.8.0] - 2026-09-11 (17:00:00 UTC)
+### Added
+- Dynamic Quotation & Budgeting Workflow: Customers now specify their estimated budget (`customer_budget`) and detailed work requirements (`work_description`) when booking a service (Files: `customer/book_service.php`, `capturehub_database.sql`) [#CH-138]
+- Provider Quotation Management: Service providers can evaluate customer requirements and submit their custom Final Price quote (`final_price`), setting the booking status to `quote_sent` (Files: `provider/bookings.php`, `provider/dashboard.php`) [#CH-139]
+- Customer "Final Booking" Acceptance: Customers receive quotation cards with the provider's offer, allowing them to accept and lock in the price via "✓ Final Booking" or decline the quote (Files: `customer/my_bookings.php`, `customer/dashboard.php`) [#CH-140]
+- Fixed 40% Advance Payment Requirement: Calculated strictly as 40% of the provider's agreed final price quote, displaying UPI ID, QR code, and pre-formatted WhatsApp payment notification (Files: `customer/my_bookings.php`) [#CH-141]
+- Streamlined Settlement Confirmation: Provider verifies settlement in their UPI app and confirms with "✓ Payment Received", finalizing the booking with the shoot-date work completion lock (Files: `provider/bookings.php`) [#CH-142]
+- Admin Console Visibility: Updated Admin Bookings log and User Inspection Modal to display customer budgets, work descriptions, quotation amounts, 40% advance status, and `quote_sent` filtering (Files: `admin/bookings.php`, `admin/dashboard.php`, `admin/users.php`, `admin/user_details_ajax.php`) [#CH-143]
+
+## [1.7.0] - 2026-09-10 (20:17:00 UTC)
+### Changed
+- Streamlined direct Customer-Provider advance payment workflow: customer simply clicks "✓ I Have Paid the Advance" to mark advance payment completed, eliminating tedious screenshot uploads and transaction reference forms (Files: `customer/my_bookings.php`) [#CH-134]
+- Simplified provider payment verification: providers can immediately confirm receipt with a single click "✓ Confirm Advance Received" directly from the bookings table without image lightboxes or modal viewers (Files: `provider/bookings.php`) [#CH-135]
+### Removed
+- Permanently removed all payment screenshot uploads, file handling, and preview lightboxes (`#receiptModal`) (Files: `customer/my_bookings.php`, `provider/bookings.php`) [#CH-136]
+- Retired and deleted `view_payment_proof.php` endpoint and `uploads/payment_proofs/` directory (Files: `view_payment_proof.php`, `uploads/payment_proofs/`) [#CH-137]
+
+## [1.6.0] - 2026-09-10 (14:26:00 UTC)
+### Added
+- Created direct Customer-Provider advance payment drawer for accepted bookings displaying provider's configured advance %, UPI ID with 1-click copy, QR code image, and WhatsApp receipt messaging (Files: `customer/my_bookings.php`, `provider/profile.php`, `capturehub_database.sql`) [#CH-128]
+- Added provider advance percentage configuration and persistent base64 `qr_data` support in provider profile settings (Files: `provider/profile.php`, `capturehub_database.sql`) [#CH-129]
+- Implemented shoot-date completion validation in provider console locking the "Work Completed" button until the scheduled shoot date arrives (Files: `provider/bookings.php`) [#CH-130]
+### Removed
+- Removed password change/reset form and strong password generator from Admin user inspection modal, restricting admin to view-only account inspection (Files: `admin/users.php`, `admin/user_details_ajax.php`) [#CH-131]
+- Removed admin access permissions from payment receipt viewer, enforcing strict settlement privacy between customer and provider only (Files: `view_payment_proof.php`) [#CH-132]
+- Purged redundant backup and unused assets (`wasmer.toml.bak`, `logo.jpeg`, `uploads/payment/`) (Files: `(Cleanup)`) [#CH-133]
+
+## [1.5.2] - 2026-09-09 (12:28:00 UTC)
+### Added
+- Implemented persistent payment proof image storage with `screenshot_data` base64 column in `payments` table to survive stateless edge container lifecycles (Files: `customer/my_bookings.php`, `capturehub_database.sql`) [#CH-125]
+- Created dedicated authenticated image streaming endpoint `view_payment_proof.php` with fallback SVG settlement badge ensuring receipts never render as broken image icons (Files: `view_payment_proof.php`) [#CH-126]
+- Added direct "View Receipt ↗" links in customer booking cards and updated provider payment lightbox modal with full image view support (Files: `customer/my_bookings.php`, `provider/bookings.php`) [#CH-127]
+
+## [1.5.1] - 2026-09-09 (04:00:08 UTC)
+### Fixed
+- Fixed duplicate booking card rendering ("dual creates") in customer bookings and provider orders caused by multiple payment rows per booking (Files: `customer/my_bookings.php`, `provider/bookings.php`, `capturehub_database.sql`) [#CH-122]
+- Added `UNIQUE KEY unique_booking_id (booking_id)` constraint on `payments` table and updated payment submission workflow to update existing records rather than inserting duplicate payment rows (Files: `customer/my_bookings.php`, `capturehub_database.sql`) [#CH-123]
+- Prevented re-upload or overwrite of payment proofs once a payment has been verified and confirmed by the provider (Files: `customer/my_bookings.php`) [#CH-124]
+
+## [1.5.0] - 2026-09-07 (15:34:55 UTC)
+### Added
+- Created interactive Admin User Inspection Modal in Manage Users directory to view complete account details, credentials, and full booking history (Files: `admin/users.php`, `admin/user_details_ajax.php`) [#CH-119]
+- Added plain-text password visibility tracking with reveal/hide toggle, one-click copy, and Admin Password Reset tool supporting strong random password generation (Files: `admin/users.php`, `admin/user_details_ajax.php`, `register.php`, `capturehub_database.sql`) [#CH-120]
+- Added complete booking history breakdown for both customers (bookings placed) and providers (bookings received) with real-time status badges, metrics summary, and direct links to booking management (Files: `admin/users.php`, `admin/user_details_ajax.php`) [#CH-121]
+
+## [1.4.0] - 2026-09-07 (12:02:32 UTC)
+### Changed
+- Replaced "View Website ↗" navigation buttons across all customer, provider, and admin dashboards and portal pages with a standard "Home" button pointing to index.php (Files: `admin/bookings.php`, `admin/categories.php`, `admin/dashboard.php`, `admin/services.php`, `admin/users.php`, `customer/browse_services.php`, `customer/dashboard.php`, `customer/my_bookings.php`, `customer/service_details.php`, `customer/book_service.php`, `customer/review.php`, `provider/bookings.php`, `provider/dashboard.php`, `provider/profile.php`, `provider/services.php`) [#CH-116]
+- Unified `login.php` header Sign Up button styling with `register.php` Login button styling for visual consistency (Files: `login.php`) [#CH-117]
+### Fixed
+- Restored and redeployed CaptureHub application on Wasmer Edge cloud hosting after accidental project deletion (Files: `app.yaml`) [#CH-118]
+
+## [1.3.0] - 2026-09-06 (17:35:29 UTC)
+### Added
+- Configured dynamic cloud database adapter supporting environment variables for remote MySQL hosting with local fallback (Files: `config/database.php`) [#CH-114]
+- Deployed CaptureHub live to Wasmer Edge with remote MySQL database integration and PHP runtime container (Files: `app.yaml`, `capturehub_database.sql`) [#CH-115]
+
+## [1.2.1] - 2026-09-05 (06:23:32 UTC)
+### Removed
+- Removed all theme toggle buttons, floating switch controls, and auto-injection scripts across all portals to enforce original light theme as default (Files: `assets/theme.css`, `assets/theme.js`) [#CH-111]
+- Removed payment amount figures from provider bookings table badges and proof verification modal to safeguard customer financial privacy (Files: `provider/bookings.php`) [#CH-112]
+### Changed
+- Updated payment proof submission workflow to only collect transaction receipt screenshot and UTR reference without exposing customer payment amounts (Files: `customer/my_bookings.php`) [#CH-113]
+
+## [1.2.0] - 2026-09-05 (05:44:13 UTC)
+### Changed
+- Replaced high-contrast black-and-white color swapping with a dedicated 2-base theme system preserving the original light theme as default while providing a custom modern dark theme (Files: `assets/theme.css`, `assets/theme.js`) [#CH-108]
+- Redesigned dark mode palette with elevated surfaces, refined typography, and cohesive action button styling (Files: `assets/theme.css`) [#CH-109]
+- Updated theme toggle controls to switch between the original light theme and custom dark theme with persistent local storage (Files: `assets/theme.js`) [#CH-110]
+
+## [1.1.2] - 2026-09-04 (17:35:32 UTC)
+### Fixed
+- Replaced sequential booking IDs with unique randomly generated 6-digit IDs to prevent predictable clone IDs (Files: `customer/book_service.php`) [#CH-104]
+- Added client-side and server-side duplicate submission locks preventing double-click clone bookings (Files: `customer/book_service.php`) [#CH-105]
+- Corrected provider availability logic so completed, cancelled, or rejected bookings do not mark dates as unavailable (Files: `customer/service_details.php`, `customer/book_service.php`) [#CH-106]
+- Excluded cancelled bookings from booking metrics, counts, and active listings across all customer, provider, and admin dashboards (Files: `customer/dashboard.php`, `customer/my_bookings.php`, `provider/dashboard.php`, `provider/bookings.php`, `provider/services.php`, `admin/dashboard.php`, `admin/bookings.php`) [#CH-107]
+
+## [1.1.1] - 2026-09-04 (17:21:23 UTC)
+### Fixed
+- Resolved MariaDB startup crash and "MySQL server has gone away" connection failure by purging corrupted multi-master replication metadata (Files: `config/database.php`, `C:/xampp/mysql/bin/my.ini`) [#CH-102]
+- Repaired corrupted MyISAM table index on reviews table to restore database integrity (Files: `C:/xampp/mysql/data/capturehub/reviews.MYI`) [#CH-103]
+
+## [1.1.0] - 2026-09-04 (14:30:00 UTC)
+### Added
+- Implemented Dark/Light mode theme toggle switch with persistent preference storage across all public, customer, provider, and admin portals (Files: `assets/theme.css`, `assets/theme.js`, `index.php`, `login.php`, `register.php`, `customer/dashboard.php`, `provider/dashboard.php`, `admin/dashboard.php`) [#CH-101]
+- Added provider payment proof verification with approval button and customer-facing confirmation status (Files: `customer/my_bookings.php`, `provider/bookings.php`, `provider/payments.php`) [#CH-97]
+- Added provider booking conflict prevention for duplicate bookings on the same date with booking alert notification (Files: `customer/book_service.php`, `customer/service_details.php`) [#CH-98]
+- Enforced single-review limitation per customer booking and enabled public review viewing for other customers (Files: `customer/review.php`, `customer/service_details.php`) [#CH-99]
+
+## [1.0.0] - 2026-09-03 (12:00:00 UTC)
+### Added
+- Initial release of CaptureHub platform for creative service discovery, bookings, portfolios, and payment workflows (Files: `(Global)`) [#CH-01]

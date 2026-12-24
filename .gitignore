@@ -1,0 +1,6 @@
+uploads/services/videos/
+uploads/mail_logs/
+*.log
+.env
+.env.local
+capturehub_database.sql

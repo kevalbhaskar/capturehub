@@ -1,0 +1,27 @@
+kind: wasmer.io/App.v0
+name: capturehub
+owner: kevalbhaskar810
+package: .
+volumes:
+  - name: capturehub-uploads
+    mount: /app/uploads
+locality:
+  regions:
+    - fr-roub1
+env:
+  PHPIX_PHP_THREADS: '4'
+  SMTP_HOST: smtp.gmail.com
+  SMTP_PORT: '587'
+  SMTP_ENCRYPTION: tls
+  SMTP_FROM_NAME: CaptureHub
+# Configure DB_HOST, DB_PORT, DB_NAME, DB_USERNAME, DB_PASSWORD (or DB_USER/DB_PASS),
+# SMTP_USER, SMTP_PASS, and SMTP_FROM_EMAIL in the Wasmer Dashboard Environment Variables.
+enableDatabase: true
+app_id: da_nzrI7tJUbL7v
+annotations:
+  anybuild.run/config:
+    name: out
+    phpix: true
+  anybuild.run/provider: php
+  anybuild.run/version: 0.29.0
+  wasmer.io/version: 7.4.2
